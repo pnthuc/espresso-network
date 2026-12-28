@@ -1,7 +1,7 @@
 # HotShot State Prover Runbook
 
 This runbook describes how to operate, configure, and troubleshoot the HotShot State Prover. The implementation details
-can be found in [`src/service.rs`](./src/service.rs).
+can be found in [`src/v3/service.rs`](./src/v3/service.rs).
 
 ## [Overview](README.md)
 
@@ -95,8 +95,7 @@ Make sure to replace `<TAG>` with the desired version.
 
 ## Legacy Service
 
-The prover can also run in a legacy mode for older contract versions. The application automatically detects the contract
-version and runs the appropriate service. The legacy service implementation can be found in `src/legacy/service.rs`.
+The legacy service implementation (`src/legacy/service.rs`) has been removed; current proving logic lives in [`src/v3/service.rs`](./src/v3/service.rs).
 
 ## Health & Monitoring
 
@@ -109,13 +108,13 @@ version and runs the appropriate service. The legacy service implementation can 
   `stake_table_capacity` are configured correctly across the Espresso nodes, relay server, and the prover.
 - **Contract Error:** Check logs for `ProverError::ContractError`. Ensure the provider urls are valid and the contract
   address is correct. If there's an error code, search it in the
-  [bindings](../contracts/rust/adapter/src/bindings/lightclientv3.rs) for further debugging information.
+  [bindings](../../contracts/rust/adapter/src/bindings/light_client_v3.rs) for further debugging information.
 - **Gas Price Too High:** Check logs for `ProverError::GasPriceTooHigh`. Adjust the `max_gas_price` in the configuration
   or wait for the gas price to drop.
 - **Proof Generation Failure, Epoch Already Started:** These usually indicate a configuration issue.
-- **Network Error:** Ensure that the urls are configured correctly.
+- **Network Error:** Ensure that the urls are configured correctly. For comparing L1/L2 RPC providers (e.g., Arbitrum/EVM endpoints), see https://arbitrum.chain.love/toolbox/apis.
 
-## Key References in `service.rs`
+## Key References in `v3/service.rs`
 
 - `StateProverConfig`: All configuration parameters.
 - `ProverServiceState`: Holds prover state across runs.
